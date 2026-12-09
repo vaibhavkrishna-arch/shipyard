@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReviewsLoader from "../../components/ReviewsLoader";
 import { getProduct, products } from "../../data/products";
+import { withBase } from "../../lib/asset";
 
 type ProductPageProps = {
   params: Promise<{ id: string }>;
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     openGraph: {
       title,
       description: product.description,
-      images: [{ url: product.image, width: 1000, height: 1000, alt: product.name }]
+      images: [{ url: withBase(product.image), width: 1000, height: 1000, alt: product.name }]
     }
   };
 }
@@ -48,7 +49,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className={`detail-art product-art ${product.accent}`}>
           <Image
             className="product-image"
-            src={product.image}
+            src={withBase(product.image)}
             alt={`${product.name} — ${product.category.toLowerCase()}`}
             fill
             priority
