@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "../data/products";
-import { withBase } from "../lib/asset";
 
 type ProductCardProps = {
   product: Product;
@@ -16,7 +15,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         {product.badge && <span className="badge">{product.badge}</span>}
         <Image
           className="product-image"
-          src={withBase(product.image)}
+          src={product.image}
           alt={`${product.name} — ${product.category.toLowerCase()}`}
           fill
           sizes="(max-width: 390px) 100vw, (max-width: 700px) 50vw, 290px"
